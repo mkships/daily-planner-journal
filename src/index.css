@@ -213,8 +213,8 @@ button { font-family: inherit; }
 .weekday-col span { font-family: 'Special Elite', monospace; font-size: 13px; color: var(--ink); }
 .weekday-dot {
   width: 26px; height: 26px; border-radius: 50%;
-  border: 1.6px solid var(--ink); cursor: pointer; padding: 0;
-  background: transparent; transition: background .15s;
+  border: 1.6px solid var(--ink); padding: 0;
+  background: transparent;
 }
 .weekday-dot.on { background: var(--ink); }
 
@@ -253,6 +253,7 @@ button { font-family: inherit; }
   border: 1px solid var(--tray-border);
   border-radius: 3px;
   box-shadow: var(--tray-shadow);
+  transition: background .45s, border-color .45s, box-shadow .45s;
 }
 .tray.rows { padding: 2px 12px; }
 
@@ -328,6 +329,7 @@ button { font-family: inherit; }
   font-size: calc(19px * var(--hand-scale)); line-height: 1.4; color: var(--ink);
   outline: none; border: 1px solid var(--tray-border); border-radius: 3px;
   background: var(--tray-bg); box-shadow: var(--tray-shadow);
+  transition: background .45s, border-color .45s, box-shadow .45s;
 }
 
 .meal-strip {

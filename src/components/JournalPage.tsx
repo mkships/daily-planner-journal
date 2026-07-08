@@ -1,8 +1,24 @@
 import {
   type DayPage, type DateKey, type CheckRow,
-  SCHEDULE_TIMES, ACTIVITY_NAMES, estimateCalories, blankPage, formatLong,
+  SCHEDULE_TIMES, ACTIVITY_NAMES, estimateCalories, blankPage, formatLong, fromKey,
 } from '../model';
+import { playTick, playDrop } from '../sound';
 import { WEATHER_ICONS, MOOD_ICONS, MEAL_ICONS, CheckMark, Glass } from './icons';
+
+// Per-weather tint for the writing trays (priorities / to-dos / things / musings /
+// exercise). Deliberately scoped to trays only so it never fights the stationery theme.
+const WEATHER_TRAYS: { bg: string; border: string; shadow: string }[] = [
+  // sunny — warm honey
+  { bg: 'rgba(216, 178, 110, .40)', border: 'rgba(164, 124, 58, .55)', shadow: 'inset 0 2px 6px rgba(120, 80, 20, .15)' },
+  // partly cloudy — soft sage
+  { bg: 'rgba(170, 180, 148, .45)', border: 'rgba(112, 126, 88, .55)', shadow: 'inset 0 2px 6px rgba(60, 70, 40, .15)' },
+  // cloudy — pewter grey
+  { bg: 'rgba(168, 168, 160, .45)', border: 'rgba(108, 108, 100, .55)', shadow: 'inset 0 2px 6px rgba(60, 60, 55, .15)' },
+  // rainy — rain blue
+  { bg: 'rgba(132, 158, 184, .45)', border: 'rgba(72, 102, 132, .60)', shadow: 'inset 0 2px 6px rgba(30, 60, 90, .18)' },
+  // snowy — icy white
+  { bg: 'rgba(228, 238, 244, .60)', border: 'rgba(142, 168, 184, .65)', shadow: 'inset 0 2px 6px rgba(90, 120, 140, .18)' },
+];
 
 type ListName = 'priorities' | 'todos' | 'things';
 
@@ -27,7 +43,13 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
   };
 
   const weekdayOrder = weekStart === 'Monday' ? [1, 2, 3, 4, 5, 6, 0] : [0, 1, 2, 3, 4, 5, 6];
+  const pageDow = fromKey(date).getDay();
   const calories = estimateCalories(page);
+
+  const tint = page.weather !== null ? WEATHER_TRAYS[page.weather] : null;
+  const tintVars = (tint
+    ? { '--tray-bg': tint.bg, '--tray-border': tint.border, '--tray-shadow': tint.shadow }
+    : {}) as React.CSSProperties;
 
   const checklist = (title: string, name: ListName) => (
     <div>
@@ -38,7 +60,7 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
             <button
               className="checkbox"
               disabled={locked}
-              onClick={() => patchRow(name, i, { d: !r.d })}
+              onClick={() => { playTick(); patchRow(name, i, { d: !r.d }); }}
               aria-label={r.d ? 'Uncheck' : 'Check'}
             >
               {r.d && <CheckMark />}
@@ -56,7 +78,7 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
   );
 
   return (
-    <div className={'page' + (locked ? ' locked' : '')}>
+    <div className={'page' + (locked ? ' locked' : '')} style={tintVars}>
       <div className="page-grain" />
 
       {locked ? (
@@ -77,20 +99,12 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
         {/* HEADER */}
         <div className="header-flex">
           <h1 className="headline">Today's Plan<span className="dot">.</span></h1>
+          {/* pre-printed week strip: the page's own day comes circled, like a printed diary */}
           <div className="weekday-grid">
             {weekdayOrder.map((idx) => (
               <div className="weekday-col" key={idx}>
                 <span>{WEEKDAY_LABELS[idx]}</span>
-                <button
-                  className={'weekday-dot' + (page.weekdays[idx] ? ' on' : '')}
-                  disabled={locked}
-                  aria-label={'Toggle weekday ' + WEEKDAY_LABELS[idx]}
-                  onClick={() => {
-                    const a = page.weekdays.slice();
-                    a[idx] = !a[idx];
-                    patch({ weekdays: a });
-                  }}
-                />
+                <div className={'weekday-dot' + (idx === pageDow ? ' on' : '')} />
               </div>
             ))}
           </div>
@@ -106,7 +120,7 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
                   key={i}
                   className={'pick-circle' + (page.weather === i ? ' on' : '')}
                   disabled={locked}
-                  onClick={() => patch({ weather: page.weather === i ? null : i })}
+                  onClick={() => { playTick(); patch({ weather: page.weather === i ? null : i }); }}
                 >
                   {icon}
                 </button>
@@ -187,7 +201,11 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
                   className="glass-btn"
                   disabled={locked}
                   aria-label={`${i + 1} glasses`}
-                  onClick={() => patch({ water: i + 1 === page.water ? i : i + 1 })}
+                  onClick={() => {
+                    const next = i + 1 === page.water ? i : i + 1;
+                    playDrop(next);
+                    patch({ water: next });
+                  }}
                 >
                   <Glass filled={i < page.water} />
                 </button>
@@ -202,7 +220,7 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
                   key={i}
                   className={'mood-btn' + (page.mood === i ? ' on' : '')}
                   disabled={locked}
-                  onClick={() => patch({ mood: page.mood === i ? null : i })}
+                  onClick={() => { playTick(); patch({ mood: page.mood === i ? null : i }); }}
                 >
                   {icon}
                 </button>
@@ -222,6 +240,7 @@ export default function JournalPage({ date, page, locked, weekStart, showBinding
                   className={'chip' + (page.activities[i] ? ' on' : '')}
                   disabled={locked}
                   onClick={() => {
+                    playTick();
                     const a = page.activities.slice();
                     a[i] = !a[i];
                     patch({ activities: a });

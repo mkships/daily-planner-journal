@@ -4,6 +4,7 @@ export type Settings = {
   hand: HandId;
   weekStart: 'Sunday' | 'Monday';
   binding: boolean;
+  sound: boolean;
 };
 
 export const ACCENTS = [
@@ -49,7 +50,7 @@ export const HANDS: Record<HandId, { name: string; family: string; scale: number
 };
 
 export function defaultSettings(): Settings {
-  return { accent: ACCENTS[0].value, paper: 'cream', hand: 'caveat', weekStart: 'Sunday', binding: true };
+  return { accent: ACCENTS[0].value, paper: 'cream', hand: 'caveat', weekStart: 'Sunday', binding: true, sound: true };
 }
 
 export function normalizeSettings(raw: unknown): Settings {
@@ -62,6 +63,7 @@ export function normalizeSettings(raw: unknown): Settings {
     hand: s.hand && s.hand in HANDS ? s.hand : d.hand,
     weekStart: s.weekStart === 'Monday' ? 'Monday' : 'Sunday',
     binding: s.binding !== false,
+    sound: s.sound !== false,
   };
 }
 

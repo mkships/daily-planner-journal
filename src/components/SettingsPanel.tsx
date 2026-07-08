@@ -100,6 +100,14 @@ export default function SettingsPanel({ settings, onChange, onDataImported }: Pr
       </div>
 
       <div className="set-row">
+        <span className="metric-label">Sounds</span>
+        <div className="opt-row">
+          <button className={'opt' + (settings.sound ? ' on' : '')} onClick={() => patch({ sound: true })}>On</button>
+          <button className={'opt' + (!settings.sound ? ' on' : '')} onClick={() => patch({ sound: false })}>Muted</button>
+        </div>
+      </div>
+
+      <div className="set-row">
         <span className="metric-label">Your journal lives only in this browser</span>
         <div className="set-actions">
           <button className="opt" onClick={() => exportBackup()}>Export backup…</button>

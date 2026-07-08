@@ -4,6 +4,7 @@ import {
   blankPage, todayKey, addDays, formatLong, isPast, pageIsEmpty,
 } from './model';
 import { type Settings, applyTheme } from './theme';
+import { playFlip, setSoundEnabled } from './sound';
 import {
   loadPage, savePage, listPageDates, loadSettings, saveSettings, requestPersistence,
 } from './storage';
@@ -37,6 +38,7 @@ export default function App() {
       ]);
       setSettings(s);
       applyTheme(s);
+      setSoundEnabled(s.sound);
       setWritten(new Set(dates));
       setPages(new Map([[todayKey(), page]]));
     })();
@@ -85,6 +87,7 @@ export default function App() {
     const target = pages.get(to) ?? await loadPage(to);
     setPages((m) => (m.has(to) ? m : new Map(m).set(to, target)));
     setFlip({ dir: to > current ? 'fwd' : 'back', from: current, to });
+    playFlip();
     flipTimer.current = window.setTimeout(() => {
       setCurrent(to);
       setFlip(null);
@@ -129,6 +132,7 @@ export default function App() {
   const handleSettings = (next: Settings) => {
     setSettings(next);
     applyTheme(next);
+    setSoundEnabled(next.sound);
     void saveSettings(next);
   };
 
