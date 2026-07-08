@@ -8,9 +8,9 @@
   --desk-glow: #2f2a22;
   --font-hand: 'Caveat', cursive;
   --hand-scale: 1;
-  --tray-bg: rgba(150, 170, 170, .5);
-  --tray-border: rgba(96, 120, 120, .55);
-  --tray-shadow: inset 0 2px 6px rgba(40, 60, 60, .15);
+  --tray-bg: rgba(152, 178, 202, .42);
+  --tray-border: rgba(92, 124, 152, .55);
+  --tray-shadow: inset 0 2px 6px rgba(35, 65, 95, .14);
   --ink-line: color-mix(in srgb, var(--ink) 50%, transparent);
   --ink-faint: color-mix(in srgb, var(--ink) 16%, transparent);
 }
@@ -18,6 +18,12 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body { height: 100%; }
+
+/* vintage fountain-pen cursor; hotspot at the nib tip (2,30) */
+html {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg stroke=%22%23f4edda%22 stroke-width=%221%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%222,30 5.7,22.4 9.8,22.2 9.6,26.3%22 fill=%22%23c9a227%22/%3E%3Cpolygon points=%227.2,20.3 11.7,24.8 22.6,13.9 18.1,9.4%22 fill=%22%234a3527%22/%3E%3Cpolygon points=%2218.1,9.4 22.6,13.9 24.9,11.6 20.4,7.1%22 fill=%22%23c9a227%22/%3E%3Cpolygon points=%2220.4,7.1 24.9,11.6 28.3,8.6 27,4.6 23.2,4.2%22 fill=%22%234a3527%22/%3E%3C/g%3E%3Cline x1=%222%22 y1=%2230%22 x2=%227.4%22 y2=%2224.6%22 stroke=%22%233b3225%22 stroke-width=%220.9%22/%3E%3Ccircle cx=%227.4%22 cy=%2224.6%22 r=%221%22 fill=%22%233b3225%22/%3E%3C/svg%3E") 2 30, auto;
+}
+button, a, input, textarea, label { cursor: inherit; }
 
 body {
   background: var(--desk);
@@ -80,12 +86,12 @@ button { font-family: inherit; }
   font-size: 12px;
   letter-spacing: .05em;
   padding: 6px 12px;
-  cursor: pointer;
+ 
   line-height: 1;
   transition: border-color .15s, color .15s, background .15s;
 }
 .rbtn:hover { border-color: rgba(244, 237, 218, .7); color: #f4edda; }
-.rbtn:disabled { opacity: .35; cursor: default; }
+.rbtn:disabled { opacity: .35; cursor: inherit; }
 .rbtn.arrow { font-size: 15px; padding: 5px 13px; }
 
 /* ---------- page + flip ---------- */
@@ -267,7 +273,7 @@ button { font-family: inherit; }
   border: 1.6px solid var(--ink); border-radius: 3px;
   background: rgba(255, 255, 255, .35);
   display: grid; place-items: center;
-  cursor: pointer; padding: 0;
+  padding: 0;
 }
 .hand-input {
   font-family: var(--font-hand);
@@ -299,7 +305,7 @@ button { font-family: inherit; }
 .pick-circle {
   position: relative; width: 40px; height: 40px; border-radius: 50%;
   border: 1.6px solid var(--ink); background: transparent;
-  display: grid; place-items: center; cursor: pointer;
+  display: grid; place-items: center;
   color: var(--ink); flex: none;
   transition: background .15s, color .15s, border-color .15s;
   padding: 0;
@@ -309,7 +315,7 @@ button { font-family: inherit; }
 .mood-btn {
   position: relative; width: 34px; height: 34px; border-radius: 50%;
   border: none; background: transparent;
-  display: grid; place-items: center; cursor: pointer;
+  display: grid; place-items: center;
   color: var(--ink); padding: 0;
   transition: background .15s, color .15s;
 }
@@ -318,7 +324,7 @@ button { font-family: inherit; }
 .chip {
   display: inline-flex; align-items: center; padding: 6px 15px; border-radius: 999px;
   border: 1.4px solid var(--ink); background: transparent; color: var(--ink);
-  cursor: pointer; font-family: 'Special Elite', monospace; font-size: 13px;
+  font-family: 'Special Elite', monospace; font-size: 13px;
   letter-spacing: .03em; transition: all .15s;
 }
 .chip.on { border-color: var(--accent); background: var(--accent); color: #f4edda; }
@@ -352,7 +358,7 @@ button { font-family: inherit; }
 .water-mood .group { display: flex; align-items: center; gap: 13px; }
 .water-mood .group-label { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: 21px; color: var(--ink); }
 .glass-row { display: flex; gap: 5px; }
-.glass-btn { background: none; border: none; padding: 0; cursor: pointer; line-height: 0; }
+.glass-btn { background: none; border: none; padding: 0; line-height: 0; }
 .mood-row { display: flex; gap: 6px; }
 
 .metrics-flex { display: flex; align-items: flex-end; gap: 26px; flex-wrap: wrap; }
@@ -383,7 +389,7 @@ button { font-family: inherit; }
   color: color-mix(in srgb, var(--ink) 50%, transparent);
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
-  border-radius: 2px; padding: 4px 9px; cursor: pointer;
+  border-radius: 2px; padding: 4px 9px;
 }
 
 /* ---------- dried-ink lock ---------- */
@@ -404,7 +410,7 @@ button { font-family: inherit; }
   font-family: inherit; font-size: 10px; letter-spacing: .06em;
   border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
   background: transparent; color: inherit;
-  border-radius: 2px; padding: 2px 8px; cursor: pointer;
+  border-radius: 2px; padding: 2px 8px;
 }
 
 /* ---------- popover cards (calendar / settings) ---------- */
@@ -431,7 +437,7 @@ button { font-family: inherit; }
 .cal-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 17px; }
 .cal-nav {
   background: none; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-  color: var(--ink); border-radius: 3px; width: 26px; height: 26px; cursor: pointer;
+  color: var(--ink); border-radius: 3px; width: 26px; height: 26px;
   font-size: 13px; line-height: 1;
 }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
@@ -443,7 +449,7 @@ button { font-family: inherit; }
   position: relative;
   border: none; background: transparent; border-radius: 3px;
   font-family: 'Playfair Display', Georgia, serif; font-size: 14px; color: var(--ink);
-  padding: 6px 0; cursor: pointer;
+  padding: 6px 0;
 }
 .cal-day:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .cal-day.other { opacity: .3; }
@@ -459,7 +465,7 @@ button { font-family: inherit; }
 .set-row .metric-label { display: block; margin-bottom: 7px; }
 .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
 .swatch {
-  width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+  width: 26px; height: 26px; border-radius: 50%;
   border: 2px solid transparent; padding: 0;
 }
 .swatch.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper-a) inset; }
@@ -468,7 +474,7 @@ button { font-family: inherit; }
   font-family: 'Special Elite', monospace; font-size: 11px; letter-spacing: .03em;
   border: 1.2px solid color-mix(in srgb, var(--ink) 45%, transparent);
   background: transparent; color: var(--ink);
-  border-radius: 999px; padding: 5px 11px; cursor: pointer;
+  border-radius: 999px; padding: 5px 11px;
 }
 .opt.on { border-color: var(--accent); background: var(--accent); color: #f4edda; }
 .set-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }

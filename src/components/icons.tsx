@@ -46,7 +46,7 @@ export function CheckMark() {
 export function Glass({ filled }: { filled: boolean }) {
   return (
     <svg width="22" height="30" viewBox="0 0 24 34">
-      <path d="M4.5 3 L19.5 3 L17 31 L7 31 Z" fill="#6f97a0" opacity={filled ? 0.62 : 0} />
+      <path d="M4.5 3 L19.5 3 L17 31 L7 31 Z" fill="#3eb4d4" opacity={filled ? 0.6 : 0} />
       <path d="M4.5 3 L19.5 3 L17 31 L7 31 Z" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinejoin="round" />
     </svg>
   );
