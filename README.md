@@ -1,6 +1,9 @@
-# Today's Plan — a paper diary in your browser
+# Paper Techō — a paper diary in your browser
 
-**Live: https://todays-plan-journal.vercel.app**
+**Live: https://paper-techo.vercel.app**
+
+*Techō (手帳) is Japanese for a personal planner — a nod to Japanese
+planners being the most sophisticated of them all.*
 
 A skeuomorphic daily planner-journal: one page per day, written by hand.
 No accounts, no sync, no AI autofill, no tracking — the whole point is the
