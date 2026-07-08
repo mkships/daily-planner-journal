@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Today's Plan — a paper diary in your browser
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Live: https://todays-plan-journal.vercel.app**
 
-Currently, two official plugins are available:
+A skeuomorphic daily planner-journal: one page per day, written by hand.
+No accounts, no sync, no AI autofill, no tracking — the whole point is the
+enthusiasm and involvedness of keeping a real paper diary. Everything you
+write stays in your own browser (IndexedDB), like Excalidraw.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **One page per date** with a 3D page-turn between days (← / → keys, swipe on touch, or the calendar)
+- **Dried-ink lock** — past days open read-only, with an unlock for corrections
+- **Weather tints** — the day's weather washes the writing trays: honey, sage, pewter, rain blue, or ice
+- **Stationery settings** — accent inks, paper tones, handwriting fonts, week start, spiral binding
+- **Synthesized sounds** — page-flip swoosh, pencil ticks, water blips (Web Audio, no files; mutable)
+- **Backup** — export/import your whole journal as JSON from the Stationery panel
+- A vintage fountain-pen cursor, coffee stains, and a fold crease, because paper has character
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev     # local dev server
+npm run build   # static production build in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Vite + React + TypeScript. No backend — deploy `dist/` to any static host.
+
+## Data
+
+Journal pages live in the browser's IndexedDB under one record per date.
+Clearing site data deletes the journal; use **Stationery → Export backup**
+for a portable JSON copy.
