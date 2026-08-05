@@ -1,3 +1,5 @@
+# Vibecoded with ClaudeCode
+
 # Paper Techō — a paper diary in your browser
 
 **Live: https://paper-techo.vercel.app**
