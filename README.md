@@ -1,6 +1,6 @@
 # Vibecoded with ClaudeCode
 
-# Paper Techō — a paper diary in your browser
+## Paper Techō — a paper diary in your browser
 
 **Live: https://paper-techo.vercel.app**
 
@@ -12,7 +12,7 @@ No accounts, no sync, no AI autofill, no tracking — the whole point is the
 enthusiasm and involvedness of keeping a real paper diary. Everything you
 write stays in your own browser (IndexedDB), like Excalidraw.
 
-## Features
+### Features
 
 - **One page per date** with a 3D page-turn between days (← / → keys, swipe on touch, or the calendar)
 - **Dried-ink lock** — past days open read-only, with an unlock for corrections
@@ -22,7 +22,7 @@ write stays in your own browser (IndexedDB), like Excalidraw.
 - **Backup** — export/import your whole journal as JSON from the Stationery panel
 - A vintage fountain-pen cursor, coffee stains, and a fold crease, because paper has character
 
-## Development
+### Development
 
 ```sh
 npm install
@@ -32,7 +32,7 @@ npm run build   # static production build in dist/
 
 Vite + React + TypeScript. No backend — deploy `dist/` to any static host.
 
-## Data
+### Data
 
 Journal pages live in the browser's IndexedDB under one record per date.
 Clearing site data deletes the journal; use **Stationery → Export backup**
